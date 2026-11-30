@@ -32,13 +32,13 @@ Add a Shortcode block to any page or post.
 | --- | --- |
 | `[easyweek]` | The booking form inside the page |
 | `[easyweek type="page"]` | The booking form over the full height of the screen, for a separate booking page |
-| `[easyweek type="button" text="Book now"]` | A link that opens the booking form on top of the page |
+| `[easyweek type="button" text="Book now"]` | A link that opens the booking form on top of the page. With a `url` of its own the link leads to that booking page |
 | `[easyweek url="https://booking.easyweek.io/your-company/123/456"]` | A location or a service straight away |
 | `[easyweek width="400" height="700"]` | The embedded form in another size |
 
 `url` works in every shortcode and takes any [booking link format](https://support.easyweek.io/hc/en-us/articles/19318693889076): a location, a service, a specialist, a gift card, a membership.
 
-Any element of your theme with the class `EWBookingWidgetTrigger` opens the booking form too, for example a menu item: Appearance › Menus › CSS Classes.
+Any element of your theme with the class `easyweek-booking-button` opens the booking form too, for example a menu item: Appearance › Menus › CSS Classes.
 
 ## Requirements
 

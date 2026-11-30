@@ -3,7 +3,7 @@
  * Plugin Name:       EasyWeek Booking
  * Plugin URI:        https://github.com/easyweek/wordpress-booking-plugin
  * Description:       Online booking for your WordPress site with EasyWeek: a floating Book now button, your own booking buttons and a booking form inside any page.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            EasyWeek
@@ -19,6 +19,8 @@ defined( 'ABSPATH' ) || exit;
 
 const EASYWEEK_BOOKING_OPTION = 'easyweek_booking';
 const EASYWEEK_BOOKING_SCRIPT = 'easyweek-booking-loader';
+// Our own class: the widget styles its internal trigger class as the floating button.
+const EASYWEEK_BOOKING_TRIGGER = 'easyweek-booking-button';
 
 /**
  * Saved settings merged over the documented defaults of the plugin.
@@ -76,7 +78,10 @@ function easyweek_booking_enqueue() {
 		return;
 	}
 
-	$options = array( 'url' => $settings['url'] );
+	$options = array(
+		'url'     => $settings['url'],
+		'trigger' => '.' . EASYWEEK_BOOKING_TRIGGER,
+	);
 
 	if ( '1' === $settings['floating_button'] ) {
 		$options['button'] = array(
@@ -127,10 +132,12 @@ function easyweek_booking_shortcode( $atts ) {
 	wp_enqueue_script( EASYWEEK_BOOKING_SCRIPT, easyweek_booking_loader_url( $atts['url'] ), array(), null, true ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- the loader is versioned by EasyWeek.
 
 	if ( 'button' === $atts['type'] ) {
+		// The widget opens the saved link only, so a link of its own stays a plain link.
 		return sprintf(
-			'<a href="%1$s" class="EWBookingWidgetTrigger easyweek-booking-button">%2$s</a>',
+			'<a href="%1$s" class="%3$s">%2$s</a>',
 			esc_url( $atts['url'] ),
-			esc_html( $atts['text'] )
+			esc_html( $atts['text'] ),
+			$atts['url'] === $settings['url'] ? EASYWEEK_BOOKING_TRIGGER : 'easyweek-booking-link'
 		);
 	}
 

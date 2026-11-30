@@ -3,7 +3,7 @@ Tags: booking, appointments, online booking, booking widget, scheduling
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,6 +38,10 @@ Yes. Sign up for free at https://easyweek.io/business/free and set up your servi
 
 Yes. Untick "Floating button" in the settings and use the `[easyweek]` or `[easyweek type="button"]` shortcode where you want booking.
 
+= Can my own button or menu item open the booking form? =
+
+Yes. Give it the class `easyweek-booking-button`: for a block under Advanced › Additional CSS class, for a menu item under Appearance › Menus › CSS Classes.
+
 = Can clients pay online when they book? =
 
 Yes, when online payments are connected in your EasyWeek account.
@@ -63,6 +67,10 @@ Terms and policies: https://easyweek.io/business/terms-and-policies
 Privacy policy: https://easyweek.io/business/privacy
 
 == Changelog ==
+
+= 1.0.2 =
+* The booking link of `[easyweek type="button"]` stays in the text of the page. Before, it was pinned to the bottom of the screen.
+* Any element with the class `easyweek-booking-button` opens the booking form.
 
 = 1.0.1 =
 * The embedded form lines up with the text column in block themes, the full booking page takes the full width.
