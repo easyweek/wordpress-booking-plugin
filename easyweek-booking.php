@@ -174,11 +174,22 @@ function easyweek_booking_sanitize( $input ) {
 	}
 
 	$color = isset( $input['button_background'] ) ? sanitize_hex_color( wp_unslash( $input['button_background'] ) ) : '';
+	$text  = isset( $input['button_text'] ) ? sanitize_text_field( wp_unslash( $input['button_text'] ) ) : '';
+
+	// Screen readers read the text even when it is hidden, so it cannot be empty.
+	if ( '' === $text ) {
+		add_settings_error(
+			EASYWEEK_BOOKING_OPTION,
+			'easyweek_booking_text',
+			__( 'Enter the button text, for example Book now.', 'easyweek-booking' )
+		);
+		$text = $previous['button_text'];
+	}
 
 	return array(
 		'url'               => $url,
 		'floating_button'   => empty( $input['floating_button'] ) ? '0' : '1',
-		'button_text'       => isset( $input['button_text'] ) ? sanitize_text_field( wp_unslash( $input['button_text'] ) ) : $previous['button_text'],
+		'button_text'       => $text,
 		'show_text'         => empty( $input['show_text'] ) ? '0' : '1',
 		'position'          => ( isset( $input['position'] ) && 'left' === $input['position'] ) ? 'left' : 'right',
 		'button_background' => null === $color ? '' : $color,
@@ -242,13 +253,17 @@ function easyweek_booking_render_settings() {
 		return;
 	}
 
-	$settings  = easyweek_booking_settings();
-	$name      = EASYWEEK_BOOKING_OPTION;
-	$url_error = '';
+	$settings   = easyweek_booking_settings();
+	$name       = EASYWEEK_BOOKING_OPTION;
+	$url_error  = '';
+	$text_error = '';
 
 	foreach ( get_settings_errors( EASYWEEK_BOOKING_OPTION ) as $error ) {
 		if ( 'easyweek_booking_url' === $error['code'] ) {
 			$url_error = $error['message'];
+		}
+		if ( 'easyweek_booking_text' === $error['code'] ) {
+			$text_error = $error['message'];
 		}
 	}
 	?>
@@ -281,7 +296,12 @@ function easyweek_booking_render_settings() {
 				<tr>
 					<th scope="row"><label for="easyweek-booking-text"><?php esc_html_e( 'Button text', 'easyweek-booking' ); ?></label></th>
 					<td>
-						<input type="text" class="regular-text" id="easyweek-booking-text" name="<?php echo esc_attr( $name ); ?>[button_text]" value="<?php echo esc_attr( $settings['button_text'] ); ?>">
+						<?php if ( '' !== $text_error ) : ?>
+							<input type="text" class="regular-text" id="easyweek-booking-text" name="<?php echo esc_attr( $name ); ?>[button_text]" value="<?php echo esc_attr( $settings['button_text'] ); ?>" aria-invalid="true" aria-describedby="easyweek-booking-text-error" style="border-color: #d63638;">
+							<p id="easyweek-booking-text-error" class="description" style="color: #d63638;"><?php echo esc_html( $text_error ); ?></p>
+						<?php else : ?>
+							<input type="text" class="regular-text" id="easyweek-booking-text" name="<?php echo esc_attr( $name ); ?>[button_text]" value="<?php echo esc_attr( $settings['button_text'] ); ?>">
+						<?php endif; ?>
 						<p><label><input type="checkbox" name="<?php echo esc_attr( $name ); ?>[show_text]" value="1" <?php checked( '1', $settings['show_text'] ); ?>> <?php esc_html_e( 'Show the text next to the icon', 'easyweek-booking' ); ?></label></p>
 					</td>
 				</tr>

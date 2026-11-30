@@ -57,7 +57,7 @@ https://support.easyweek.io/hc/en-us/articles/19318693889076
 
 This plugin connects your site to EasyWeek (https://easyweek.io/business), the online booking service your booking form belongs to. Without it the floating button and the booking form cannot be shown.
 
-Once your booking link is saved, the browser of every visitor loads the script `widget.js` from the host of that link (https://booking.easyweek.io for most companies). When a visitor opens the booking form, or a page with the `[easyweek]` shortcode, the form loads in a frame from the same host. With these requests the visitor's IP address, browser details and the address of your site reach EasyWeek. What the visitor enters in the booking form (name, contact details, the chosen service and time) is sent to EasyWeek to create the booking. The plugin sends nothing from your WordPress database.
+Once your booking link is saved, the browser of every visitor loads the script `widget.js` from the host of that link (https://booking.easyweek.io for most companies). When a visitor opens the booking form, or a page with the `[easyweek]` shortcode, the form loads in a frame from the same host. With these requests the visitor's IP address, browser details and the address of your site reach EasyWeek. What the visitor enters in the booking form (name, contact details, the chosen service and time) is sent to EasyWeek to create the booking. When the address of a page carries campaign parameters (UTM tags, gclid), the script keeps them in the local storage of the visitor's browser under the key `ew_tracking` and passes them to the booking form, so that you see where a booking came from. The plugin sends nothing from your WordPress database.
 
 Terms and policies: https://easyweek.io/business/terms-and-policies
 Privacy policy: https://easyweek.io/business/privacy
@@ -66,6 +66,7 @@ Privacy policy: https://easyweek.io/business/privacy
 
 = 1.0.1 =
 * The embedded form lines up with the text column in block themes, the full booking page takes the full width.
+* The button text cannot be saved empty.
 
 = 1.0.0 =
 * First release: settings page, floating button, `[easyweek]` shortcode for an embedded form, a full page and a booking button.
