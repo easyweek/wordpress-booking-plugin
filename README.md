@@ -2,6 +2,8 @@
 
 WordPress plugin that adds [EasyWeek](https://easyweek.io/business) online appointment booking to your site: a floating "Book now" button on every page, booking buttons and links, a booking form inside any page, and a full booking page. Clients book a service, a specialist and a free time without leaving your site.
 
+![The EasyWeek booking form opened on top of a website page](https://userstatic.com/f/34655d89-8c98-4e88-a628-434a0ff1e104.png)
+
 - **Download:** [latest version as a zip](https://github.com/easyweek/wordpress-booking-plugin/archive/refs/heads/main.zip), then Plugins › Add New › Upload Plugin
 - **Widget reference:** [Booking widget for developers](https://support.easyweek.io/hc/en-us/articles/19318693889076)
 - **Other ways to add the widget:** [easyweek/widget-example-integration](https://github.com/easyweek/widget-example-integration)
