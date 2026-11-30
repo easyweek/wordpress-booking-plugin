@@ -3,7 +3,7 @@
  * Plugin Name:       EasyWeek Booking
  * Plugin URI:        https://github.com/easyweek/wordpress-booking-plugin
  * Description:       Online booking for your WordPress site with EasyWeek: a floating Book now button, your own booking buttons and a booking form inside any page.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            EasyWeek
@@ -134,16 +134,17 @@ function easyweek_booking_shortcode( $atts ) {
 		);
 	}
 
+	// A block wrapper: themes line up block children with the content column, a bare iframe is inline.
 	if ( 'page' === $atts['type'] ) {
 		return sprintf(
-			'<iframe src="%1$s" title="%2$s" style="border: 0; display: block; width: 100%%; height: 100vh; height: -webkit-fill-available; height: 100dvh;" frameborder="0" referrerpolicy="origin"></iframe>',
+			'<div class="easyweek-booking-page alignfull"><iframe src="%1$s" title="%2$s" style="border: 0; display: block; width: 100%%; height: 100vh; height: -webkit-fill-available; height: 100dvh;" frameborder="0" referrerpolicy="origin"></iframe></div>',
 			esc_url( $atts['url'] ),
 			esc_attr( $atts['title'] )
 		);
 	}
 
 	return sprintf(
-		'<iframe src="%1$s" title="%2$s" style="border: 0; max-width: 100%%;" frameborder="0" referrerpolicy="origin" width="%3$d" height="%4$d"></iframe>',
+		'<div class="easyweek-booking-embed"><iframe src="%1$s" title="%2$s" style="border: 0; max-width: 100%%;" frameborder="0" referrerpolicy="origin" width="%3$d" height="%4$d"></iframe></div>',
 		esc_url( $atts['url'] ),
 		esc_attr( $atts['title'] ),
 		absint( $atts['width'] ),

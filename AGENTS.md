@@ -17,3 +17,5 @@ Check: one floating button on the front end, a click opens the booking form, no 
 - Escape all output (`esc_url`, `esc_attr`, `esc_html`, `wp_json_encode`), sanitize all input in `easyweek_booking_sanitize()`.
 - Errors of the settings form show next to the field (`aria-invalid` and a text under it), not only at the top.
 - Check with `php -l easyweek-booking.php` and on a local WordPress (for example the official `wordpress` Docker image).
+- Before a release run the Plugin Check plugin: `wp plugin install plugin-check --activate && wp plugin check easyweek-booking`.
+- The zip for wordpress.org: `git archive --format=zip --prefix=easyweek-booking/ -o dist/easyweek-booking.zip HEAD` (`.gitattributes` keeps repository-only files out). Screenshots for the plugin page are in `.wordpress-org/`.

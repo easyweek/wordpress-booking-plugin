@@ -3,7 +3,7 @@ Tags: booking, appointments, online booking, booking widget, scheduling
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,10 +20,6 @@ EasyWeek Booking adds the EasyWeek online booking form to your WordPress site. C
 * A location or a service straight away: `[easyweek url="https://booking.easyweek.io/your-company/123/456"]`
 
 EasyWeek is online booking and business management software for service businesses: beauty salons, barbershops, nail and lash studios, massage and spa, clinics, fitness and yoga studios, schools, rentals. Online booking is part of every plan, the free one included. Learn more at https://easyweek.io/business
-
-= External service =
-
-This plugin loads the booking form from EasyWeek (https://booking.easyweek.io or the host of your own booking link). When a visitor opens a page with the widget, their browser loads `widget.js` and the booking form from that host. Terms and policies: https://easyweek.io/business/terms-and-policies, privacy: https://easyweek.io/business/privacy
 
 == Installation ==
 
@@ -50,7 +46,26 @@ Yes, when online payments are connected in your EasyWeek account.
 
 https://support.easyweek.io/hc/en-us/articles/19318693889076
 
+== Screenshots ==
+
+1. The floating "Book now" button on a page of the site.
+2. The booking form opened on top of the page.
+3. The booking form inside a page with the `[easyweek]` shortcode.
+4. Settings › EasyWeek Booking.
+
+== External services ==
+
+This plugin connects your site to EasyWeek (https://easyweek.io/business), the online booking service your booking form belongs to. Without it the floating button and the booking form cannot be shown.
+
+Once your booking link is saved, the browser of every visitor loads the script `widget.js` from the host of that link (https://booking.easyweek.io for most companies). When a visitor opens the booking form, or a page with the `[easyweek]` shortcode, the form loads in a frame from the same host. With these requests the visitor's IP address, browser details and the address of your site reach EasyWeek. What the visitor enters in the booking form (name, contact details, the chosen service and time) is sent to EasyWeek to create the booking. The plugin sends nothing from your WordPress database.
+
+Terms and policies: https://easyweek.io/business/terms-and-policies
+Privacy policy: https://easyweek.io/business/privacy
+
 == Changelog ==
+
+= 1.0.1 =
+* The embedded form lines up with the text column in block themes, the full booking page takes the full width.
 
 = 1.0.0 =
 * First release: settings page, floating button, `[easyweek]` shortcode for an embedded form, a full page and a booking button.
